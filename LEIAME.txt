@@ -1,0 +1,1 @@
+Peças do mapa (faixas, radares e lombadas do OpenStreetMap, licença ODbL). Uso interno da montagem.
