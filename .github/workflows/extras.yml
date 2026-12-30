@@ -5,7 +5,9 @@ on:
     paths: [montar/extras.py, .github/workflows/extras.yml]
 permissions:
   contents: write
-concurrency: extras
+concurrency:
+  group: extras
+  cancel-in-progress: true
 jobs:
   extras:
     runs-on: ubuntu-latest
@@ -27,9 +29,12 @@ jobs:
           python3 montar/extras.py extras.osm.pbf extras
           osmium fileinfo -g header.option.osmosis_replication_timestamp br.osm.pbf > extras/data.txt || true
           tar -czf extras_br.tar.gz extras && ls -la extras_br.tar.gz
-      - name: Publicar
+      - name: Publicar no ramo pecas
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view extras -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create extras -R "$GITHUB_REPOSITORY" --prerelease --title "Peças do mapa (uso interno)" --notes "Faixas, radares e lombadas do OpenStreetMap, usados para montar os mapas."
-          gh release upload extras extras_br.tar.gz --clobber -R "$GITHUB_REPOSITORY"
+          mkdir -p "$RUNNER_TEMP/pecas" && cp extras_br.tar.gz "$RUNNER_TEMP/pecas/" && cd "$RUNNER_TEMP/pecas"
+          echo "Peças do mapa (faixas, radares e lombadas do OpenStreetMap, licença ODbL). Uso interno da montagem." > LEIAME.txt
+          git init -q -b pecas && git config user.name "wintz-mapas" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Peças de $(date -u +%F)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pecas
