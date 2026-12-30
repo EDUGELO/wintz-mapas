@@ -1,0 +1,118 @@
+{
+ "data": "2026-12-30",
+ "base": "https://raw.githubusercontent.com/EDUGELO/wintz-mapas/0ca20e39912a11830d33a6de7c38b510d6591e8f/",
+ "arquivos": [
+  {
+   "nome": "rotas_br.wrt",
+   "bytes": 216331992,
+   "sha256": "6d927409d3e67b911b1ff5859a5bf4501b2c93283a7e8870bb55bd680c4073df",
+   "partes": [
+    {
+     "nome": "rotas_br.wrt.01",
+     "bytes": 47000000,
+     "sha256": "f5d1a739e023fa2b5589dffeff7f5fae6620ca95c11b93cdb6c46067b0977633"
+    },
+    {
+     "nome": "rotas_br.wrt.02",
+     "bytes": 47000000,
+     "sha256": "8a7eaa2c361620f045cc9efe2df95aeeddc06f3e7d85598463cf64a0cd92d2dc"
+    },
+    {
+     "nome": "rotas_br.wrt.03",
+     "bytes": 47000000,
+     "sha256": "0c8c2781a4dcaba1b7fb1035f9416dc3988a67e128f6cc77054a5393757be127"
+    },
+    {
+     "nome": "rotas_br.wrt.04",
+     "bytes": 47000000,
+     "sha256": "050e3d33ad6b4e2cd86a355b417a110c0c0889639d83a182030914a8c331724a"
+    },
+    {
+     "nome": "rotas_br.wrt.05",
+     "bytes": 28331992,
+     "sha256": "b1a193c798c8d63d24b06bfe89be7b635c659021d451b9d30bc988f3d89928bd"
+    }
+   ]
+  },
+  {
+   "nome": "busca_norte.wbs",
+   "bytes": 25050495,
+   "sha256": "1f15a26ebc706dd1b5ff170e9f0fc99fe0d16c3e73ebcbb92e1891f951a0782d",
+   "partes": [
+    {
+     "nome": "busca_norte.wbs.01",
+     "bytes": 25050495,
+     "sha256": "1f15a26ebc706dd1b5ff170e9f0fc99fe0d16c3e73ebcbb92e1891f951a0782d"
+    }
+   ]
+  },
+  {
+   "nome": "busca_nordeste.wbs",
+   "bytes": 86236349,
+   "sha256": "ea32bf45a081af9243eae69ff6a38bb76c39ce66f81d2ed872112d3ca5ec0f48",
+   "partes": [
+    {
+     "nome": "busca_nordeste.wbs.01",
+     "bytes": 47000000,
+     "sha256": "5f7d52573bbe64d397ef1433872093af64c8e26608cd4235b8f44b5f64d17529"
+    },
+    {
+     "nome": "busca_nordeste.wbs.02",
+     "bytes": 39236349,
+     "sha256": "cc8b35ee5f3f4cba28b175b2c64bdc95d3245c8e198fafa34dfcd3c30fe095ae"
+    }
+   ]
+  },
+  {
+   "nome": "busca_centro_oeste.wbs",
+   "bytes": 26856037,
+   "sha256": "bc30effa151010dc516c97c2b56568b0380e41c46867e575e0c5f68fe84250a3",
+   "partes": [
+    {
+     "nome": "busca_centro_oeste.wbs.01",
+     "bytes": 26856037,
+     "sha256": "bc30effa151010dc516c97c2b56568b0380e41c46867e575e0c5f68fe84250a3"
+    }
+   ]
+  },
+  {
+   "nome": "busca_sudeste.wbs",
+   "bytes": 127407096,
+   "sha256": "1392d5c7fb288932730bd82cccdd1d6ee92099f1ec4953d8949c26b953d218a8",
+   "partes": [
+    {
+     "nome": "busca_sudeste.wbs.01",
+     "bytes": 47000000,
+     "sha256": "8d7966baf52532594daaacccc607cfa4a356f5b53d24cce7a3da55aebe1c6bfb"
+    },
+    {
+     "nome": "busca_sudeste.wbs.02",
+     "bytes": 47000000,
+     "sha256": "b424ee390bcc8b57907c6b3b149160eead95d7999a6839caddee09e1d5020edb"
+    },
+    {
+     "nome": "busca_sudeste.wbs.03",
+     "bytes": 33407096,
+     "sha256": "3a08ce99a09b412b636b035b04295c96f72c001835f2770bd20ff4d571275e00"
+    }
+   ]
+  },
+  {
+   "nome": "busca_sul.wbs",
+   "bytes": 57329532,
+   "sha256": "32e90cd8c75b653d75410e5fb8af7095410417cbd14491823e08aa1dd0076862",
+   "partes": [
+    {
+     "nome": "busca_sul.wbs.01",
+     "bytes": 47000000,
+     "sha256": "09d7bc100f27537c90f5d04e75a730828d27f059410ec08ccf6c689a39e8c0c0"
+    },
+    {
+     "nome": "busca_sul.wbs.02",
+     "bytes": 10329532,
+     "sha256": "a304261c953450598fcec1bf5da92919c6cd609fb16f2e3f6ca1a3b51c592cc7"
+    }
+   ]
+  }
+ ]
+}
