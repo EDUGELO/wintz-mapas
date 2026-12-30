@@ -4,8 +4,8 @@ Arquivos de ruas e lugares do Brasil usados pelo aplicativo Wintz Car para calcu
 procurar endereços **sem internet**. Aqui só existem dados públicos de mapa e o programa que os monta.
 
 - `montar/`: programas que baixam os dados abertos e geram os arquivos.
-- `.github/workflows/`: tarefa que refaz tudo uma vez por mês.
-- **Releases**: os arquivos prontos que o aplicativo baixa.
+- `.github/workflows/`: tarefas automáticas (faixas, radares e lombadas; a atualização mensal está sendo montada).
+- Ramo `dados`: os arquivos prontos que o aplicativo baixa.
 
 ## Origem e licença dos dados
 
@@ -13,7 +13,7 @@ procurar endereços **sem internet**. Aqui só existem dados públicos de mapa e
 |---|---|---|
 | Ruas, conversões, faixas, saídas, semáforos | © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright), via Overture Maps e Geofabrik | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | Lugares | [Overture Maps Foundation](https://overturemaps.org) | [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/) e as dos provedores |
-| Endereços | IBGE (Cadastro Nacional de Endereços para Fins Estatísticos), via Overture Maps | dados abertos |
+| Endereços e estabelecimentos | IBGE, Censo Demográfico 2022 (CNEFE) | dados abertos |
 
 O banco de ruas gerado aqui é derivado do OpenStreetMap e segue a mesma licença ODbL 1.0.
 
