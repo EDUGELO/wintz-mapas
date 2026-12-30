@@ -16,3 +16,9 @@ procurar endereços **sem internet**. Aqui só existem dados públicos de mapa e
 | Endereços | IBGE (Cadastro Nacional de Endereços para Fins Estatísticos), via Overture Maps | dados abertos |
 
 O banco de ruas gerado aqui é derivado do OpenStreetMap e segue a mesma licença ODbL 1.0.
+
+## Onde ficam os arquivos
+
+- Ramo `dados`: os mapas prontos, cortados em partes, e o `indice.json` com tamanho e resumo (SHA-256) de cada uma. É o que o app baixa.
+- Ramo `pecas`: faixas, radares e lombadas tirados do OpenStreetMap, usados na montagem.
+- Ramo `main`: este programa.
