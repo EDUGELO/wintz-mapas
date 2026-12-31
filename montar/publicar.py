@@ -10,12 +10,12 @@ A lista aponta para o commit exato dos arquivos: quem está baixando não mistur
 import hashlib, json, os, re, shutil, subprocess, sys
 
 PARTE = 47_000_000                      # o GitHub avisa acima de 50 MB e recusa acima de 100 MB
-ORDEM = ["rotas_br.wrt", "faixas_br.bin", "alertas_br.bin", "busca_norte.wbs", "busca_nordeste.wbs", "busca_centro_oeste.wbs", "busca_sudeste.wbs", "busca_sul.wbs"]
+ORDEM = ["rotas_br.wrt", "faixas_br.bin", "pistas_br.bin", "alertas_br.bin", "busca_norte.wbs", "busca_nordeste.wbs", "busca_centro_oeste.wbs", "busca_sudeste.wbs", "busca_sul.wbs"]
 LEIAME = """# Mapas do Brasil sem internet
 
 Arquivos usados pelo app Wintz Car, refeitos todo mês a partir de dados abertos. O programa que monta está no ramo `main`.
 
-- Ruas, rotas, saídas e placas: © colaboradores do OpenStreetMap (licença ODbL) e Overture Maps Foundation
+- Ruas, rotas, saídas, placas, faixas, radares e lombadas: © colaboradores do OpenStreetMap (licença ODbL) e Overture Maps Foundation
 - Endereços e estabelecimentos: IBGE, Censo Demográfico 2022 (CNEFE)
 - Lugares: Overture Maps Foundation
 
