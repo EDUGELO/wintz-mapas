@@ -107,10 +107,7 @@ def main():
     envia("Lista de %s" % data)
     # só agora o ramo que o app lê passa a apontar para o mapa novo
     git(d, "push", "-qf", url, "HEAD:refs/heads/" + RAMO)
-    try:
-        git(d, "push", "-q", url, ":refs/heads/%s-novo" % RAMO)
-    except subprocess.CalledProcessError:
-        print("o ramo " + RAMO + "-novo ficou para trás (sem permissão de apagar); não atrapalha")
+    # o ramo -novo fica: aponta para o mesmo mapa e é trocado na próxima vez; esta tarefa não apaga nada do repositório
     print("publicado:", base, "%.1f MB" % (sum(a["bytes"] for a in arquivos) / 1e6))
 
 
