@@ -1,6 +1,6 @@
 {
- "data": "2026-12-30",
- "base": "https://raw.githubusercontent.com/EDUGELO/wintz-mapas/0ca20e39912a11830d33a6de7c38b510d6591e8f/",
+ "data": "2026-12-31",
+ "base": "https://raw.githubusercontent.com/EDUGELO/wintz-mapas/cf59521a24703e4d13e89e0df8b5382ebf454867/",
  "arquivos": [
   {
    "nome": "rotas_br.wrt",
@@ -31,6 +31,42 @@
      "nome": "rotas_br.wrt.05",
      "bytes": 28331992,
      "sha256": "b1a193c798c8d63d24b06bfe89be7b635c659021d451b9d30bc988f3d89928bd"
+    }
+   ]
+  },
+  {
+   "nome": "faixas_br.bin",
+   "bytes": 175752,
+   "sha256": "7e3f332f06d17b90f7bcaa4831ec69347e95e07271db49d345d1259b817de536",
+   "partes": [
+    {
+     "nome": "faixas_br.bin.01",
+     "bytes": 175752,
+     "sha256": "7e3f332f06d17b90f7bcaa4831ec69347e95e07271db49d345d1259b817de536"
+    }
+   ]
+  },
+  {
+   "nome": "pistas_br.bin",
+   "bytes": 2193477,
+   "sha256": "9f00a3c880141bb3979fe2bb8ddda29d1c9f9979c0ee24d5628a82d09038459d",
+   "partes": [
+    {
+     "nome": "pistas_br.bin.01",
+     "bytes": 2193477,
+     "sha256": "9f00a3c880141bb3979fe2bb8ddda29d1c9f9979c0ee24d5628a82d09038459d"
+    }
+   ]
+  },
+  {
+   "nome": "alertas_br.bin",
+   "bytes": 1868648,
+   "sha256": "16c6fea26b3999839180b6ffcd67038d4f722b1feca76f3cf892ba450991e0da",
+   "partes": [
+    {
+     "nome": "alertas_br.bin.01",
+     "bytes": 1868648,
+     "sha256": "16c6fea26b3999839180b6ffcd67038d4f722b1feca76f3cf892ba450991e0da"
     }
    ]
   },
