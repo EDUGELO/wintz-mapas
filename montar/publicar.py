@@ -9,6 +9,7 @@ A lista aponta para o commit exato dos arquivos: quem está baixando não mistur
 """
 import hashlib, json, os, re, shutil, subprocess, sys
 
+RAMO = os.environ.get("RAMO", "dados")     # "dados" é o que o app lê; outro nome serve para testar
 PARTE = 47_000_000                      # o GitHub avisa acima de 50 MB e recusa acima de 100 MB
 ORDEM = ["rotas_br.wrt", "faixas_br.bin", "pistas_br.bin", "alertas_br.bin", "busca_norte.wbs", "busca_nordeste.wbs", "busca_centro_oeste.wbs", "busca_sudeste.wbs", "busca_sul.wbs"]
 LEIAME = """# Mapas do Brasil sem internet
@@ -42,7 +43,7 @@ def main():
     if not continua:
         shutil.rmtree(d, ignore_errors=True)
         os.makedirs(d)
-        git(d, "init", "-q", "-b", "dados")
+        git(d, "init", "-q", "-b", RAMO)
         git(d, "config", "user.name", "wintz-mapas")
         git(d, "config", "user.email", "actions@users.noreply.github.com")
         git(d, "config", "core.compression", "0")          # os arquivos já são comprimidos
@@ -59,7 +60,7 @@ def main():
         git(d, "commit", "-qm", msg)
         for i in range(4):
             try:
-                git(d, "push", "-q", *(["-f"] if primeiro else []), url, "HEAD:refs/heads/dados-novo")
+                git(d, "push", "-q", *(["-f"] if primeiro else []), url, "HEAD:refs/heads/%s-novo" % RAMO)
                 break
             except subprocess.CalledProcessError:
                 if i == 3:
@@ -105,11 +106,11 @@ def main():
     json.dump({"data": data, "base": base, "arquivos": arquivos}, open(os.path.join(d, "indice.json"), "w"), ensure_ascii=False, indent=1)
     envia("Lista de %s" % data)
     # só agora o ramo que o app lê passa a apontar para o mapa novo
-    git(d, "push", "-qf", url, "HEAD:refs/heads/dados")
+    git(d, "push", "-qf", url, "HEAD:refs/heads/" + RAMO)
     try:
-        git(d, "push", "-q", url, ":refs/heads/dados-novo")
+        git(d, "push", "-q", url, ":refs/heads/%s-novo" % RAMO)
     except subprocess.CalledProcessError:
-        print("o ramo dados-novo ficou para trás (sem permissão de apagar); não atrapalha")
+        print("o ramo " + RAMO + "-novo ficou para trás (sem permissão de apagar); não atrapalha")
     print("publicado:", base, "%.1f MB" % (sum(a["bytes"] for a in arquivos) / 1e6))
 
 

@@ -1,0 +1,38 @@
+name: Mapa do Brasil todo mês
+on:
+  schedule:
+    - cron: '23 7 26 * *'          # dia 26: o Overture publica a versão do mês perto do dia 20
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [montar/rodar.txt]      # mudar este arquivo começa uma montagem na hora
+permissions:
+  contents: write
+concurrency:
+  group: mapa
+  cancel-in-progress: false
+jobs:
+  mapa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - name: Espaço e ferramentas
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /usr/share/swift /opt/hostedtoolcache/CodeQL "$ANDROID_HOME/ndk" "$ANDROID_HOME/system-images"
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool zlib1g-dev unzip
+          pip install --break-system-packages -q pyarrow shapely numpy fsspec aiohttp requests osmium
+          nproc; free -g | head -2; df -h /
+      - name: Montar e conferir
+        run: montar/tudo.sh "$RUNNER_TEMP/mapa"
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then export RAMO=$(sed -n 's/^ramo=//p' montar/rodar.txt | head -1); else export RAMO=dados; fi
+          git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "https://github.com/"
+          python3 montar/publicar.py "$RUNNER_TEMP/mapa/pronto" "$RUNNER_TEMP/git" "https://github.com/$GITHUB_REPOSITORY" "$(date -u +%F)" "$GITHUB_REPOSITORY"
+          # anota a montagem; também mantém a tarefa viva (o GitHub desliga tarefas de repositório parado há 60 dias)
+          git config user.name wintz-mapas; git config user.email actions@users.noreply.github.com
+          echo "| $(date -u +%F) | $RAMO | $(cat "$RUNNER_TEMP/mapa/versao.txt") | $(du -cm "$RUNNER_TEMP"/mapa/pronto/* | tail -1 | cut -f1) MB |" >> HISTORICO.md
+          git add HISTORICO.md && git commit -qm "Mapa de $(date -u +%F) publicado em $RAMO" && git pull -q --rebase origin main && git push -q origin HEAD:main

@@ -1,0 +1,3 @@
+# mudar este arquivo começa uma montagem completa (umas 2 horas); a mensal roda sozinha no dia 26
+ramo=dados-teste
+vez=1
